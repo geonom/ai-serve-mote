@@ -1,0 +1,27 @@
+{
+  "id": "mote",
+  "name": "mote",
+  "description": "Qwen4-35B-A3B on an Apple Silicon Mac through mote (Zig + Metal, github.com/ddalcu/mote) as a language-model plugin for ai-serve: starts mote only when it is needed and stops it when idle.",
+  "command": [
+    "./run.sh"
+  ],
+  "port": 8077,
+  "match": [
+    "mote_plugin.app"
+  ],
+  "health_path": "/health",
+  "status_path": "/plugin/status",
+  "category": "ai",
+  "ui": false,
+  "identity": "none",
+  "provides": {
+    "llm": {
+      "openai": "/v1",
+      "load": "/plugin/load",
+      "status": "/plugin/status",
+      "release": "/plugin/release",
+      "logs": "/plugin/logs",
+      "gpu": "shared"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+.venv/
+.env
+logs/
+__pycache__/
+.pytest_cache/
+models/
+CLAUDE.md
+.ai-serve-core/
